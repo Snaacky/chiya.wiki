@@ -90,3 +90,24 @@ bot:
 | case_insensitive | boolean | Whether the bot should listen for case insensitive commands, e.g `!u eval` vs `!u eVaL`
 | sync_commands | boolean | Whether the bot should sync the commands to Discord on load. Set to `False` for development and `True` in production.
 | sync_on_cog_reload | boolean | Whether the bot should sync the commands to Discord on cog reload. Set to `False` for development and `True` in production.
+
+Moving onto the `roles` section:
+```yaml
+roles:
+  staff: 000000000000000000
+  trial_mod: 000000000000000000
+  muted: 000000000000000000
+  restricted: 000000000000000000
+  vip: 000000000000000000
+  nitro_booster: 000000000000000000
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| staff | integer | ID for the role given to staff, gives access to moderation commands. 
+| trial_mod | integer | ID for the role given to trial mods, gives access to moderation commands. 
+| muted | integer | ID for the role given to muted users, should be configured server-side to disallow send message permissions.
+| restricted | integer | Whether or not the bot should use the messages intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html 
+| vip | integer | Whether or not the bot should use the guilds intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html 
+| nitro_booster | integer | Whether or not the bot should use the bans intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html
+
