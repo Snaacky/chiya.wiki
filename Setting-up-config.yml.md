@@ -106,8 +106,84 @@ roles:
 | ----------- | -----------      | ----------- |
 | staff | integer | ID for the role given to staff, gives access to moderation commands. 
 | trial_mod | integer | ID for the role given to trial mods, gives access to moderation commands. 
-| muted | integer | ID for the role given to muted users, should be configured server-side to disallow send message permissions.
-| restricted | integer | Whether or not the bot should use the messages intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html 
-| vip | integer | Whether or not the bot should use the guilds intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html 
-| nitro_booster | integer | Whether or not the bot should use the bans intent. More information: https://discordpy.readthedocs.io/en/stable/intents.html
+| muted | integer | ID for the role given to muted users, role should be configured to disallow send message permissions.
+| restricted | integer | ID for the role given to restricted users, role should be configured to disallow image sending and embeds.
+| vip | integer | ID for the role given to VIP users, used for pinging staff when VIPs open a /ticket.
+| nitro_booster | integer | ID for the role given to nitro boosters, used for various embeds on boosting events.
+
+Moving onto the `categories` section:
+```yaml
+categories:
+  tickets: 000000000000000000
+  moderation: 000000000000000000
+  logs: 000000000000000000
+  development: 000000000000000000
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| tickets | integer | ID for the tickets category, used for blocking /purges and storing tickets logs.
+| moderation | integer | ID for the tickets category, used for blocking /purges.
+| logs | integer | ID for the tickets category, used for blocking /purges.
+| development | integer | ID for the tickets category, used for blocking /purges.
+
+Moving onto the `channels` section:
+```yaml
+channels:
+  moderation: 000000000000000000
+  mute_log: 000000000000000000
+  ticket_log: 000000000000000000
+  nitro_log: 000000000000000000
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| moderation | integer | ID for the moderation channel, used for sending temporary mod action expirations notices.
+| mute_log | integer | ID for the tickets category, used for blocking /purges.
+| ticket_log | integer | ID for the tickets category, used for blocking /purges.
+| nitro_log | integer | ID for the tickets category, used for blocking /purges.
+
+Moving onto the `reddit` section:
+```yaml
+reddit:
+  subreddit: "animepiracy"
+  channel: 000000000000000000
+  poll_rate: 5
+  client_id: "client_id"
+  client_secret: "your_secret_token"
+  user_agent: "Chiya:v1.0.0 (for /r/animepiracy)"
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| subreddit | string | The name of the subreddit to be monitored.
+| channel | integer | The ID of the channel used for sending new post notifications.
+| poll_rate | integer | The amount of time between polling for new subreddit posts in seconds.
+| client_id | string | Client ID generated from https://www.reddit.com/prefs/apps/
+| client_secret | string | Client secret generated from https://www.reddit.com/prefs/apps/
+| user_agent | string | Custom user agent for your bot, see https://github.com/reddit-archive/reddit/wiki/API
+
+Note that the Reddit functionality can be disabled by leaving any of the above variables commented out as all are needed to function properly.
+
+Moving onto the `database` section:
+```yaml
+database:
+  type: "mysql"
+  host: "127.0.0.1"
+  database: "chiya"
+  user: "root"
+  password: "your_password"
+  root_password: "your_super_secure_password"
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| type | string | The type of database to use, supports `mysql` and `sqlite`
+| host | string | The IP address of the server for the database, usually `127.0.0.1` (MySQL only) 
+| database | string | The name to be used for the database.
+| user | string | The username to authenticate with. (MySQL only)
+| password | string | The password to authenticate with. (MySQL only)
+| root_password | string | The root password. 
+
+Switching between SQLite and MySQL is as simple as changing the type and commenting out or uncommenting the relevant fields depends on what you're planning on using. In the case of SQLite, you only need `type` and `database` uncommented, whereas MySQL requires all variable to be uncommented. Chiya will automatically generate any missing tables or columns on load.
 
