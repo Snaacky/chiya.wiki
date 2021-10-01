@@ -115,10 +115,10 @@ categories:
 
 | Variable    | Type             | Description |
 | ----------- | -----------      | ----------- |
-| tickets | integer | ID for the tickets category, used for blocking /purges and storing tickets logs.
-| moderation | integer | ID for the tickets category, used for blocking /purges.
-| logs | integer | ID for the tickets category, used for blocking /purges.
-| development | integer | ID for the tickets category, used for blocking /purges.
+| tickets | integer | ID for the tickets category, used for blocking /purge in moderation channels and storing tickets logs.
+| moderation | integer | ID for the tickets category, used for blocking /purge in moderation channels.
+| logs | integer | ID for the tickets category, used for blocking /purge in moderation channels.
+| development | integer | ID for the tickets category, used for blocking /purge in moderation channels.
 
 Moving onto the `channels` section:
 ```yaml
