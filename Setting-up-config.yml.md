@@ -178,4 +178,6 @@ database:
 | password | string | The password to authenticate with. (MySQL only)
 | root_password | string | The root password. 
 
-Switching between SQLite and MySQL is as simple as changing the type and commenting out or uncommenting the relevant fields depends on what you're planning on using. In the case of SQLite, you only need `type` and `database` uncommented, whereas MySQL requires all variable to be uncommented. Chiya will automatically generate any missing tables or columns on load.
+Switching between SQLite and MySQL is as simple as changing `type` and commenting or uncommenting the relevant fields depends on what you're planning on using. For SQLite, you only need `type` and `database`, whereas MySQL requires all 6 variables. 
+
+Chiya will automatically generate any missing tables or columns on load.
