@@ -41,13 +41,6 @@ reddit:
   client_id: "client_id"
   client_secret: "your_secret_token"
   user_agent: "Chiya:v1.0.0 (for /r/animepiracy)"
-database:
-  type: "mysql"
-  host: "127.0.0.1"
-  database: "chiya"
-  user: "user"
-  password: "password"
-  root_password: "securepassword"
 ```
 
 Starting at the top:
