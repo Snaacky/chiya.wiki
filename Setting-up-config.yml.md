@@ -157,3 +157,25 @@ reddit:
 | user_agent | string | Custom user agent for your bot, see https://github.com/reddit-archive/reddit/wiki/API
 
 Note that the Reddit functionality can be disabled by leaving any of the above variables commented out as all are needed to function properly.
+
+Moving onto the `database` section:
+```yaml
+database:
+  type: "mysql"
+  host: "127.0.0.1"
+  database: "chiya"
+  user: "root"
+  password: "your_password"
+  root_password: "your_super_secure_password"
+```
+
+| Variable    | Type             | Description |
+| ----------- | -----------      | ----------- |
+| type | string | The type of database to use, supports `mysql` and `sqlite`
+| host | string | The IP address of the server for the database, usually `127.0.0.1` (MySQL only) 
+| database | string | The name to be used for the database.
+| user | string | The username to authenticate with. (MySQL only)
+| password | string | The password to authenticate with. (MySQL only)
+| root_password | string | The root password. 
+
+Switching between SQLite and MySQL is as simple as changing the type and commenting out or uncommenting the relevant fields depends on what you're planning on using. In the case of SQLite, you only need `type` and `database` uncommented, whereas MySQL requires all variable to be uncommented. Chiya will automatically generate any missing tables or columns on load.
