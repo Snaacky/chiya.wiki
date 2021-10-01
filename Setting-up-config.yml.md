@@ -1,4 +1,4 @@
-Your `config.yml` file will hold variables that are needed for Chiya to properly function but aren't necessarily required for the bot to startup. You should configure Chiya before running the bot for the first time. This guide serves to help you properly configure the bot properly and explain what the various values mean and do.
+Your `config.yml` file will hold variables that are needed for Chiya to properly function. You should configure Chiya before running the bot for the first time. This guide serves to help you properly configure the bot properly and explain what the various values mean and do.
 
 Your final `config.yml` will look something like this:
 ```yaml
